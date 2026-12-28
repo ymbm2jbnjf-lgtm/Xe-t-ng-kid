@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="theme-color" content="#2c3e1f">
-  <title>Xưởng Xe Tăng 2D — Beta 1.1</title>
+  <title>Xưởng Xe Tăng 2D — Beta 1.2</title>
   <style>
     :root {
       --bg-app: #1b2416;
@@ -71,7 +71,7 @@
       padding-right: env(safe-area-inset-right, 0px);
     }
 
-    /* ===== TOP HUD BAR (Zero ellipsis clipping on 360px-430px) ===== */
+    /* ===== TOP HUD BAR ===== */
     .topbar {
       position: relative;
       z-index: 40;
@@ -90,14 +90,14 @@
     .hud-left {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       flex-wrap: wrap;
       min-width: 0;
     }
 
     .brand {
       font-weight: 900;
-      font-size: 12px;
+      font-size: 11px;
       letter-spacing: 0.2px;
       color: var(--text-main);
       background: rgba(0, 0, 0, 0.22);
@@ -116,10 +116,10 @@
     .stat-pill {
       display: inline-flex;
       align-items: center;
-      gap: 3px;
-      padding: 3px 6px;
+      gap: 2px;
+      padding: 3px 5px;
       border-radius: 7px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
       white-space: nowrap;
       background: rgba(0, 0, 0, 0.3);
@@ -133,8 +133,10 @@
     }
     .stat-money { border-color: rgba(245, 183, 0, 0.7); color: #ffd44d; }
     body.theme-blueprint .stat-money { color: #b45309; border-color: #f59e0b; }
-    .stat-hp { color: #86efac; }
-    body.theme-blueprint .stat-hp { color: #15803d; }
+    .stat-usd { border-color: rgba(34, 197, 94, 0.75); color: #4ade80; }
+    body.theme-blueprint .stat-usd { color: #15803d; border-color: #22c55e; }
+    .stat-hp { color: #fca5a5; }
+    body.theme-blueprint .stat-hp { color: #dc2626; }
     .stat-wave { color: #7dd3fc; }
     body.theme-blueprint .stat-wave { color: #0369a1; }
 
@@ -163,8 +165,8 @@
       background: linear-gradient(180deg, var(--btn-green-hi) 0%, var(--btn-green) 100%);
       color: #ffffff;
       text-shadow: 0 1px 1px rgba(0, 0, 0, 0.45);
-      padding: 5px 10px;
-      font-size: 12px;
+      padding: 5px 9px;
+      font-size: 11.5px;
       white-space: nowrap;
       box-shadow: 0 2px 0 var(--ink);
     }
@@ -173,8 +175,8 @@
       background: var(--bg-card);
       color: var(--text-main);
       border-color: var(--border-main);
-      padding: 4px 7px;
-      font-size: 13px;
+      padding: 4px 6px;
+      font-size: 12.5px;
       line-height: 1.1;
       white-space: nowrap;
       box-shadow: 0 2px 0 var(--ink);
@@ -332,7 +334,7 @@
       background: linear-gradient(90deg, #ef4444, #f59e0b);
     }
 
-    /* ===== LOBBY BOTTOM DOCK (3x2 grid on portrait iPhone) ===== */
+    /* ===== LOBBY BOTTOM DOCK ===== */
     .dock {
       position: relative;
       z-index: 30;
@@ -351,6 +353,12 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 6px;
+    }
+
+    .dock-row-3 {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1.1fr;
+      gap: 5px;
     }
 
     .btn-mode {
@@ -398,11 +406,22 @@
       touch-action: manipulation;
       min-height: 62px;
       box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+      position: relative;
     }
     .shop-card.selected {
       background: var(--bg-card-active);
       border-color: var(--border-accent);
       box-shadow: 0 0 0 1px var(--border-accent);
+    }
+    .shop-card.locked {
+      opacity: 0.65;
+      background: #1a2117;
+      border-color: #4b5563;
+      border-style: dashed;
+    }
+    body.theme-blueprint .shop-card.locked {
+      background: #e2e8f0;
+      border-color: #64748b;
     }
     .shop-top {
       display: flex;
@@ -416,6 +435,9 @@
       font-size: 11px;
       font-weight: 900;
       color: #ffd44d;
+    }
+    .shop-card.locked .shop-price {
+      color: #f87171;
     }
     body.theme-blueprint .shop-price { color: #b45309; }
     .shop-name {
@@ -432,23 +454,36 @@
       line-height: 1;
     }
 
+    .btn-chest {
+      padding: 8px 4px;
+      font-size: 11px;
+      background: linear-gradient(180deg, #16a34a 0%, #15803d 100%);
+      color: #ffffff;
+      box-shadow: 0 2px 0 var(--ink);
+      white-space: nowrap;
+    }
+    .btn-chest:disabled {
+      opacity: 0.55;
+      background: #374151;
+      cursor: not-allowed;
+    }
     .btn-repair {
-      padding: 8px 6px;
-      font-size: 12px;
+      padding: 8px 4px;
+      font-size: 11.5px;
       background: #2f5e3e;
       color: #ecfdf5;
       box-shadow: 0 2px 0 var(--ink);
     }
     .btn-launch {
-      padding: 8px 6px;
-      font-size: 13px;
+      padding: 8px 4px;
+      font-size: 12px;
       font-weight: 900;
       background: linear-gradient(180deg, var(--btn-amber-hi) 0%, var(--btn-amber) 100%);
       color: #11170e;
       box-shadow: 0 2px 0 var(--ink);
     }
 
-    /* ===== MOBILE TOUCH CONTROLS (BATTLE ONLY) ===== */
+    /* ===== MOBILE TOUCH CONTROLS ===== */
     .mobile-controls {
       position: absolute;
       inset: 0;
@@ -613,7 +648,7 @@
       position: absolute;
       inset: 0;
       z-index: 50;
-      background: rgba(0, 0, 0, 0.7);
+      background: rgba(0, 0, 0, 0.72);
       display: none;
       align-items: center;
       justify-content: center;
@@ -674,12 +709,13 @@
     <header class="topbar">
       <div class="hud-left">
         <span class="brand">
-          <span class="brand-short">TANK 1.1</span>
-          <span class="brand-full">Xưởng Xe Tăng 2D — Beta 1.1</span>
+          <span class="brand-short">TANK 1.2</span>
+          <span class="brand-full">Xưởng Xe Tăng 2D — Beta 1.2</span>
         </span>
-        <span class="stat-pill stat-money" title="Tiền">💰<span id="hud-money">100</span></span>
-        <span class="stat-pill stat-hp" title="Máu lõi 5x4">❤️<span id="hud-hp">300</span></span>
-        <span class="stat-pill stat-wave" title="Đợt">⚔️<span id="hud-wave">1</span></span>
+        <span class="stat-pill stat-money" title="Vàng">💰<span id="hud-money">100</span></span>
+        <span class="stat-pill stat-usd" title="Tiền đô">💵<span id="hud-usd">0</span></span>
+        <span class="stat-pill stat-hp" title="Máu lõi 5x4">❤️<span id="hud-hp">100</span></span>
+        <span class="stat-pill stat-wave" title="Sóng">⚔️<span id="hud-wave">1</span>/6</span>
       </div>
 
       <div class="hud-right">
@@ -698,7 +734,7 @@
         <div id="toast" class="toast"></div>
 
         <div id="lobby-hint" class="hint-bar">
-          Chọn linh kiện → chạm ô xanh quanh xe 5×4 để lắp
+          Tấm sắt mở sẵn • Dùng 50💵 mở Rương cơ bản để mở khóa linh kiện khác
         </div>
 
         <div id="combat-hud" class="hidden">
@@ -715,15 +751,15 @@
 
           <div id="boss-bar" class="boss-bar-wrap">
             <div class="boss-label">
-              <span>☠️ XE TĂNG TRÙM</span>
-              <span id="boss-hp-text">0/0</span>
+              <span>☠️ BOSS MINI</span>
+              <span id="boss-hp-text">400/400</span>
             </div>
             <div class="boss-track"><div id="boss-fill" class="boss-fill"></div></div>
           </div>
         </div>
       </div>
 
-      <!-- MOBILE TOUCH CONTROLS (BATTLE ONLY) -->
+      <!-- MOBILE TOUCH CONTROLS -->
       <div id="mobile-controls" class="mobile-controls">
         <div class="touch-left">
           <button type="button" id="btn-ctrl-mode" class="btn-ctrl-mode">✚ D-Pad / 🕹️</button>
@@ -752,15 +788,34 @@
       <div id="modal-wave" class="modal-backdrop">
         <div class="modal-card">
           <div style="font-size:34px;">🎉</div>
-          <h2 id="wave-title" class="modal-title" style="color:#86efac;">Hoàn thành đợt 1!</h2>
+          <h2 id="wave-title" class="modal-title" style="color:#86efac;">Hoàn thành sóng 1!</h2>
           <p class="modal-sub">Xe tăng đã được sửa chữa đầy máu 100%.</p>
           <div class="modal-stats">
-            <div class="modal-row"><span>Thưởng đợt:</span><strong id="wave-bonus" style="color:#ffd44d;">+50💰</strong></div>
-            <div class="modal-row"><span>Tổng tiền:</span><strong id="wave-money">150💰</strong></div>
+            <div class="modal-row"><span>Thưởng tiền đô:</span><strong id="wave-bonus-usd" style="color:#4ade80;">+2💵</strong></div>
+            <div class="modal-row"><span>Tổng vàng:</span><strong id="wave-money" style="color:#ffd44d;">100💰</strong></div>
+            <div class="modal-row"><span>Tổng tiền đô:</span><strong id="wave-usd" style="color:#4ade80;">2💵</strong></div>
           </div>
           <div class="modal-btns">
-            <button type="button" id="btn-wave-next" class="btn-modal btn-modal-green">🚀 Đợt tiếp theo</button>
+            <button type="button" id="btn-wave-next" class="btn-modal btn-modal-green">🚀 Sóng tiếp theo</button>
             <button type="button" id="btn-wave-lobby" class="btn-modal btn-modal-amber">🔧 Về xưởng nâng cấp</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- VICTORY MODAL (WAVE 6 CLEAR) -->
+      <div id="modal-win" class="modal-backdrop">
+        <div class="modal-card">
+          <div style="font-size:38px;">🏆</div>
+          <h2 class="modal-title" style="color:#fde047;">CHIẾN THẮNG!</h2>
+          <p class="modal-sub">Bạn đã hạ gục Boss Mini và vượt qua cả 6 sóng!</p>
+          <div class="modal-stats">
+            <div class="modal-row"><span>Thưởng sóng cuối:</span><strong id="win-bonus-usd" style="color:#4ade80;">+2💵</strong></div>
+            <div class="modal-row"><span>Địch đã hạ:</span><strong id="win-kills" style="color:#86efac;">0</strong></div>
+            <div class="modal-row"><span>Vàng / Tiền đô:</span><strong id="win-currency" style="color:#ffd44d;">0💰 | 0💵</strong></div>
+          </div>
+          <div class="modal-btns">
+            <button type="button" id="btn-win-lobby" class="btn-modal btn-modal-amber">🔧 Về xưởng mở rương</button>
+            <button type="button" id="btn-win-restart" class="btn-modal btn-modal-green">🔄 Chơi lại từ sóng 1</button>
           </div>
         </div>
       </div>
@@ -772,8 +827,8 @@
           <h2 class="modal-title" style="color:#f87171;">Xe tăng đã bị hạ!</h2>
           <p class="modal-sub">Thân xe tăng 5×4 đã vỡ.</p>
           <div class="modal-stats">
-            <div class="modal-row"><span>Đợt đạt được:</span><strong id="go-wave">1</strong></div>
-            <div class="modal-row"><span>Kỷ lục cao nhất:</span><strong id="go-best" style="color:#7dd3fc;">1</strong></div>
+            <div class="modal-row"><span>Sóng đạt được:</span><strong id="go-wave">1/6</strong></div>
+            <div class="modal-row"><span>Kỷ lục cao nhất:</span><strong id="go-best" style="color:#7dd3fc;">1/6</strong></div>
             <div class="modal-row"><span>Địch đã hạ:</span><strong id="go-kills" style="color:#86efac;">0</strong></div>
           </div>
           <div class="modal-btns">
@@ -784,7 +839,7 @@
       </div>
     </main>
 
-    <!-- LOBBY BOTTOM DOCK (Pre-rendered cleanly + synced by JS) -->
+    <!-- LOBBY BOTTOM DOCK -->
     <section id="lobby-dock" class="dock">
       <div class="dock-row-2">
         <button type="button" id="btn-mode-build" class="btn-mode active-build">🔧 LẮP ĐẶT</button>
@@ -793,8 +848,9 @@
 
       <div id="shop-grid" class="shop-grid"></div>
 
-      <div class="dock-row-2">
-        <button type="button" id="btn-repair" class="btn-repair">🔨 Sửa miễn phí</button>
+      <div class="dock-row-3">
+        <button type="button" id="btn-chest" class="btn-chest">🎁 Rương (50💵)</button>
+        <button type="button" id="btn-repair" class="btn-repair">🔨 Sửa free</button>
         <button type="button" id="btn-launch" class="btn-launch">🚀 XUẤT TRẬN</button>
       </div>
     </section>
@@ -835,8 +891,11 @@
     function vibe(ms) {
       try { if (navigator && typeof navigator.vibrate === 'function') navigator.vibrate(ms || 8); } catch (e) {}
     }
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
 
-    /* ===== WEB AUDIO (LAZY INIT) ===== */
+    /* ===== WEB AUDIO ===== */
     var Sound = {
       ctx: null,
       enabled: true,
@@ -916,25 +975,42 @@
     var PART_MAP = {};
     for (var pi = 0; pi < PARTS.length; pi++) PART_MAP[PARTS[pi].id] = PARTS[pi];
 
-    /* ===== STATE ===== */
+    function loadUnlocked() {
+      var def = ['iron'];
+      try {
+        var raw = storeGet('tf2d_v12_unlocked', '');
+        if (raw) {
+          var arr = JSON.parse(raw);
+          if (Array.isArray(arr) && arr.indexOf('iron') !== -1) return arr;
+        }
+      } catch (e) {}
+      return def;
+    }
+    function saveUnlocked(arr) {
+      storeSet('tf2d_v12_unlocked', JSON.stringify(arr));
+    }
+
+    /* ===== STATE (BETA 1.2) ===== */
     var HULL_COLS = 5;
     var HULL_ROWS = 4;
-    var GRID_COLS = 11; // x: -5..5
-    var GRID_ROWS = 10; // y: -5..4
     var CELL_W = 20;
     var ARENA_W = 1800;
     var ARENA_H = 1300;
+    var MAX_WAVES = 6;
+    var CHEST_COST = 50;
     var isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
 
     var state = {
       mode: 'lobby',
       theme: storeGet('tf2d_theme', 'military') === 'blueprint' ? 'blueprint' : 'military',
-      bestWave: Math.max(1, parseInt(storeGet('tf2d_best', '1'), 10) || 1),
+      bestWave: Math.max(1, Math.min(MAX_WAVES, parseInt(storeGet('tf2d_v12_best', '1'), 10) || 1)),
       money: 100,
+      usd: Math.max(0, parseInt(storeGet('tf2d_v12_usd', '0'), 10) || 0),
+      unlocked: loadUnlocked(),
       wave: 1,
       kills: 0,
-      coreMaxHp: 300,
-      coreHp: 300,
+      coreMaxHp: 100,
+      coreHp: 100,
       selectedPart: 'iron',
       sellMode: false,
       autoFire: false,
@@ -956,6 +1032,7 @@
     var ctx = canvas.getContext('2d');
     var dom = {
       hudMoney: el('hud-money'),
+      hudUsd: el('hud-usd'),
       hudHp: el('hud-hp'),
       hudWave: el('hud-wave'),
       btnPlay: el('btn-play'),
@@ -967,6 +1044,7 @@
       shopGrid: el('shop-grid'),
       btnModeBuild: el('btn-mode-build'),
       btnModeSell: el('btn-mode-sell'),
+      btnChest: el('btn-chest'),
       btnRepair: el('btn-repair'),
       btnLaunch: el('btn-launch'),
       combatHud: el('combat-hud'),
@@ -991,10 +1069,17 @@
       toast: el('toast'),
       modalWave: el('modal-wave'),
       waveTitle: el('wave-title'),
-      waveBonus: el('wave-bonus'),
+      waveBonusUsd: el('wave-bonus-usd'),
       waveMoney: el('wave-money'),
+      waveUsd: el('wave-usd'),
       btnWaveNext: el('btn-wave-next'),
       btnWaveLobby: el('btn-wave-lobby'),
+      modalWin: el('modal-win'),
+      winBonusUsd: el('win-bonus-usd'),
+      winKills: el('win-kills'),
+      winCurrency: el('win-currency'),
+      btnWinLobby: el('btn-win-lobby'),
+      btnWinRestart: el('btn-win-restart'),
       modalGo: el('modal-go'),
       goWave: el('go-wave'),
       goBest: el('go-best'),
@@ -1008,7 +1093,45 @@
       dom.toast.textContent = msg;
       dom.toast.className = 'toast show ' + (isErr ? 'err' : 'ok');
       clearTimeout(toastT);
-      toastT = setTimeout(function () { dom.toast.className = 'toast'; }, 1900);
+      toastT = setTimeout(function () { dom.toast.className = 'toast'; }, 2100);
+    }
+
+    function isUnlocked(partId) {
+      return state.unlocked.indexOf(partId) !== -1;
+    }
+
+    function getLockedParts() {
+      var list = [];
+      for (var i = 0; i < PARTS.length; i++) {
+        if (!isUnlocked(PARTS[i].id)) list.push(PARTS[i]);
+      }
+      return list;
+    }
+
+    function openBasicChest() {
+      Sound.unlock();
+      var locked = getLockedParts();
+      if (locked.length === 0) {
+        showToast('Bạn đã mở khóa toàn bộ trang bị!', false);
+        return;
+      }
+      if (state.usd < CHEST_COST) {
+        Sound.err();
+        showToast('Cần 50💵 để mở Rương cơ bản! (Hiện có ' + state.usd + '💵)', true);
+        return;
+      }
+      state.usd -= CHEST_COST;
+      storeSet('tf2d_v12_usd', state.usd);
+      var pick = locked[Math.floor(Math.random() * locked.length)];
+      state.unlocked.push(pick.id);
+      saveUnlocked(state.unlocked);
+      state.selectedPart = pick.id;
+      state.sellMode = false;
+      Sound.win();
+      showToast('🎉 Mở Rương cơ bản nhận được: ' + pick.name + '!', false);
+      syncModeButtons();
+      renderShop();
+      syncHUD();
     }
 
     /* ===== GRID & BFS ===== */
@@ -1072,9 +1195,9 @@
     function updateHint() {
       var desktop = window.innerWidth >= 768;
       if (state.sellMode) {
-        dom.lobbyHint.textContent = 'Chạm linh kiện đã lắp để tháo (hoàn 100% tiền)';
+        dom.lobbyHint.textContent = 'Chạm linh kiện đã lắp để tháo (hoàn 100% vàng)';
       } else {
-        dom.lobbyHint.textContent = 'Chọn linh kiện → chạm ô xanh quanh xe 5×4 để lắp' + (desktop ? ' • Chuột phải: tháo' : '');
+        dom.lobbyHint.textContent = 'Tấm sắt (25💰) mở sẵn • Rương cơ bản (50💵) mở khóa đồ khác' + (desktop ? ' • Chuột phải: tháo' : '');
       }
     }
 
@@ -1085,10 +1208,21 @@
 
     function syncHUD() {
       dom.hudMoney.textContent = Math.floor(state.money);
+      dom.hudUsd.textContent = Math.floor(state.usd);
       dom.hudHp.textContent = Math.max(0, Math.ceil(state.coreHp));
       dom.hudWave.textContent = state.wave;
       dom.btnPlay.textContent = state.mode === 'combat' ? '🏠 XƯỞNG' : '▶ CHƠI';
       dom.btnTouchToggle.classList.toggle('active', state.showTouch);
+
+      var lockedCount = getLockedParts().length;
+      if (lockedCount === 0) {
+        dom.btnChest.textContent = '✅ Đã mở hết';
+        dom.btnChest.disabled = true;
+      } else {
+        dom.btnChest.textContent = '🎁 Rương (50💵)';
+        dom.btnChest.disabled = false;
+      }
+
       if (state.mode === 'combat') {
         dom.combatGuns.textContent = countGuns();
         dom.combatEnemies.textContent = state.enemies.length + state.spawnQueue.length;
@@ -1137,17 +1271,25 @@
       dom.shopGrid.innerHTML = '';
       for (var i = 0; i < PARTS.length; i++) {
         (function (spec) {
+          var unlocked = isUnlocked(spec.id);
           var card = document.createElement('div');
-          card.className = 'shop-card' + (!state.sellMode && state.selectedPart === spec.id ? ' selected' : '');
+          card.className = 'shop-card' +
+            (!unlocked ? ' locked' : '') +
+            (unlocked && !state.sellMode && state.selectedPart === spec.id ? ' selected' : '');
           card.innerHTML =
             '<div class="shop-top">' +
-              '<span class="shop-ico">' + spec.ico + '</span>' +
-              '<span class="shop-price">' + spec.cost + '💰</span>' +
+              '<span class="shop-ico">' + (unlocked ? spec.ico : '🔒') + '</span>' +
+              '<span class="shop-price">' + (unlocked ? (spec.cost + '💰') : 'Khóa') + '</span>' +
             '</div>' +
             '<div class="shop-name">' + spec.name + '</div>' +
-            '<div class="shop-stat">' + spec.stat + '</div>';
+            '<div class="shop-stat">' + (unlocked ? spec.stat : 'Mở rương') + '</div>';
           card.addEventListener('click', function () {
             Sound.unlock();
+            if (!isUnlocked(spec.id)) {
+              Sound.err();
+              showToast('Bị khóa! Dùng 50💵 mở Rương cơ bản để mở khóa.', true);
+              return;
+            }
             state.sellMode = false;
             state.selectedPart = spec.id;
             syncModeButtons();
@@ -1219,7 +1361,6 @@
         drawRoundedRect(c, -hw + cs * 0.4, by + 3, hullW - cs * 0.8, bh * 0.28, 4); c.fill();
       }
 
-      // Rear twin radiator grilles
       var gx = -hw + cs * 0.55, gw = cs * 1.05, gh = bh * 0.34;
       for (var gi = 0; gi < 2; gi++) {
         var gy = gi === 0 ? by + bh * 0.12 : by + bh * 0.54;
@@ -1230,19 +1371,16 @@
         c.stroke();
       }
 
-      // Fuel drums on rear
       c.fillStyle = colLo; c.strokeStyle = ink; c.lineWidth = 1.8;
       drawRoundedRect(c, -hw - cs * 0.08, -cs * 0.78, cs * 0.38, cs * 0.68, 4); c.fill(); c.stroke();
       drawRoundedRect(c, -hw - cs * 0.08, cs * 0.1, cs * 0.38, cs * 0.68, 4); c.fill(); c.stroke();
 
-      // Sloped front glacis & driver hatch
       var fx = hw - cs * 1.15;
       c.fillStyle = colHi; c.strokeStyle = ink; c.lineWidth = 1.8;
       drawRoundedRect(c, fx, by + 4, cs * 0.72, bh - 8, 5); c.fill(); c.stroke();
       c.fillStyle = '#252b26';
       c.beginPath(); c.arc(fx + cs * 0.5, cs * 0.38, cs * 0.14, 0, Math.PI * 2); c.fill(); c.stroke();
 
-      // Turret + Gun + Cartoon Face
       c.save();
       c.rotate(turretA);
       var rS = -(recoil || 0), bLen = cs * 2.25, bTh = cs * 0.28;
@@ -1271,7 +1409,6 @@
       c.fillStyle = colLo; c.strokeStyle = ink; c.lineWidth = 2;
       c.beginPath(); c.arc(-cs * 0.42, -cs * 0.25, cs * 0.32, 0, Math.PI * 2); c.fill(); c.stroke();
 
-      // Cheeky cartoon face
       c.fillStyle = '#fde047'; c.strokeStyle = ink; c.lineWidth = 1.6;
       c.beginPath(); c.moveTo(cs * 0.05, -cs * 0.12); c.lineTo(cs * 0.52, -cs * 0.24); c.lineTo(cs * 0.46, cs * 0.06); c.closePath(); c.fill(); c.stroke();
       c.fillStyle = ink;
@@ -1386,8 +1523,8 @@
       if (state.placed[k]) { showToast('Ô này đã có linh kiện!', true); Sound.err(); return; }
       if (!canPlace(g.gx, g.gy)) { showToast('Hãy gắn kề cạnh thân xe 5×4 hoặc linh kiện khác!', true); Sound.err(); return; }
       var spec = PART_MAP[state.selectedPart];
-      if (!spec) return;
-      if (state.money < spec.cost) { showToast('Không đủ tiền! Cần ' + spec.cost + '💰', true); Sound.err(); return; }
+      if (!spec || !isUnlocked(spec.id)) { showToast('Trang bị này chưa mở khóa!', true); Sound.err(); return; }
+      if (state.money < spec.cost) { showToast('Không đủ vàng! Cần ' + spec.cost + '💰', true); Sound.err(); return; }
       state.money -= spec.cost;
       state.placed[k] = { gx: g.gx, gy: g.gy, id: spec.id, hp: spec.hp, maxHp: spec.hp, cd: 0, hitFlash: 0 };
       Sound.click();
@@ -1441,40 +1578,64 @@
       }
     }
 
-    /* ===== COMBAT ===== */
+    /* ===== COMBAT (6 WAVES - BETA 1.2) ===== */
     function genProps() {
       state.props = [];
       for (var i = 0; i < 40; i++) {
         state.props.push({ x: 80 + Math.random() * (ARENA_W - 160), y: 80 + Math.random() * (ARENA_H - 160), r: 14 + Math.random() * 20, t: Math.random() < 0.65 ? 'bush' : 'rock' });
       }
     }
+
     function buildQueue(w) {
       var q = [];
-      for (var i = 0; i < 2 + w; i++) q.push('scout');
-      for (var j = 0; j < 1 + Math.floor(w * 0.85); j++) q.push('soldier');
-      if (w >= 2) for (var k = 0; k < Math.floor(w * 0.55); k++) q.push('heavy');
-      if (w % 3 === 0) q.push('boss');
+      var i;
+      if (w === 1) {
+        for (i = 0; i < 5; i++) q.push('mini');
+      } else if (w === 2) {
+        for (i = 0; i < 9; i++) q.push('mini');
+      } else if (w === 3) {
+        for (i = 0; i < 15; i++) q.push('mini');
+      } else if (w === 4) {
+        q.push('medium');
+        for (i = 0; i < 6; i++) q.push('mini');
+      } else if (w === 5) {
+        q.push('medium', 'medium');
+        for (i = 0; i < 10; i++) q.push('mini');
+      } else if (w === 6) {
+        q.push('boss');
+      }
       return q;
     }
+
     function spawnEnemy(type) {
       var side = Math.floor(Math.random() * 4), x, y;
       if (side === 0) { x = 60 + Math.random() * (ARENA_W - 120); y = 55; }
       else if (side === 1) { x = ARENA_W - 55; y = 60 + Math.random() * (ARENA_H - 120); }
       else if (side === 2) { x = 60 + Math.random() * (ARENA_W - 120); y = ARENA_H - 55; }
       else { x = 55; y = 60 + Math.random() * (ARENA_H - 120); }
-      var sc = 1 + (state.wave - 1) * 0.14;
+
       var cfg = {
-        scout:   { r: 17, spd: 132, hp: Math.round(48 * sc),  rate: 1.5, dmg: 12, bs: 350, rw: 12, col: '#c29b61', rim: '#fef3c7' },
-        soldier: { r: 22, spd: 90,  hp: Math.round(92 * sc),  rate: 1.55,dmg: 18, bs: 330, rw: 20, col: '#b91c1c', rim: '#fecaca' },
-        heavy:   { r: 26, spd: 68,  hp: Math.round(170 * sc), rate: 1.85,dmg: 24, bs: 300, rw: 32, col: '#334155', rim: '#cbd5e1' },
-        boss:    { r: 42, spd: 58,  hp: Math.round(520 * sc), rate: 1.15,dmg: 26, bs: 340, rw: 120,col: '#7f1d1d', rim: '#facc15', boss: true }
+        mini:   { r: 16, spd: 120, hp: 10,  rate: 1.7, dmg: 2,  bs: 320, col: '#c29b61', rim: '#fef3c7', boss: false, goldMin: 1,  goldMax: 2,  usdDrop: 0 },
+        medium: { r: 24, spd: 85,  hp: 30,  rate: 1.6, dmg: 5,  bs: 310, col: '#b91c1c', rim: '#fecaca', boss: false, goldMin: 4,  goldMax: 6,  usdDrop: 0 },
+        boss:   { r: 42, spd: 58,  hp: 400, rate: 1.2, dmg: 10, bs: 330, col: '#7f1d1d', rim: '#facc15', boss: true,  goldMin: 20, goldMax: 20, usdDrop: 10 }
       }[type];
-      state.enemies.push({ x: x, y: y, angle: 0, turret: 0, hp: cfg.hp, maxHp: cfg.hp, cd: 0.7 + Math.random() * 0.8, hf: 0, r: cfg.r, spd: cfg.spd, rate: cfg.rate, dmg: cfg.dmg, bs: cfg.bs, rw: cfg.rw, col: cfg.col, rim: cfg.rim, boss: !!cfg.boss });
+
+      state.enemies.push({
+        type: type,
+        x: x, y: y, angle: 0, turret: 0,
+        hp: cfg.hp, maxHp: cfg.hp,
+        cd: 0.7 + Math.random() * 0.6, hf: 0,
+        r: cfg.r, spd: cfg.spd, rate: cfg.rate, dmg: cfg.dmg, bs: cfg.bs,
+        col: cfg.col, rim: cfg.rim, boss: !!cfg.boss,
+        goldMin: cfg.goldMin, goldMax: cfg.goldMax, usdDrop: cfg.usdDrop
+      });
     }
 
     function startCombat() {
       Sound.unlock();
+      if (state.wave > MAX_WAVES) state.wave = 1;
       dom.modalWave.classList.remove('show');
+      dom.modalWin.classList.remove('show');
       dom.modalGo.classList.remove('show');
       resetTouch();
       state.mode = 'combat';
@@ -1499,6 +1660,7 @@
 
     function goLobby(doRepair) {
       dom.modalWave.classList.remove('show');
+      dom.modalWin.classList.remove('show');
       dom.modalGo.classList.remove('show');
       resetTouch();
       state.mode = 'lobby';
@@ -1515,9 +1677,15 @@
     }
 
     function restartAll() {
-      state.money = 100; state.wave = 1; state.kills = 0; state.placed = {};
-      state.coreHp = state.coreMaxHp; state.sellMode = false; state.selectedPart = 'iron';
-      syncModeButtons(); goLobby(true);
+      state.money = 100;
+      state.wave = 1;
+      state.kills = 0;
+      state.placed = {};
+      state.coreHp = state.coreMaxHp;
+      state.sellMode = false;
+      if (!isUnlocked(state.selectedPart)) state.selectedPart = 'iron';
+      syncModeButtons();
+      goLobby(true);
     }
 
     function partWorld(part) {
@@ -1540,7 +1708,7 @@
       }
     }
     function addTxt(x, y, t, col) {
-      state.texts.push({ x: x, y: y, t: t, col: col, life: 0.9, ml: 0.9 });
+      state.texts.push({ x: x, y: y, t: t, col: col, life: 0.95, ml: 0.95 });
     }
 
     function updateCombat(dt) {
@@ -1626,9 +1794,9 @@
 
       if (state.spawnQueue.length > 0) {
         state.spawnTimer -= dt;
-        if (state.spawnTimer <= 0 && state.enemies.length < 7) {
+        if (state.spawnTimer <= 0 && state.enemies.length < 😎 {
           spawnEnemy(state.spawnQueue.shift());
-          state.spawnTimer = 1.4;
+          state.spawnTimer = 1.1;
         }
       }
 
@@ -1648,7 +1816,7 @@
         if (e.cd <= 0 && d < 760) {
           e.cd = e.rate;
           if (e.boss) {
-            var offs = [-0.22, 0, 0.22];
+            var offs = [-0.2, 0, 0.2];
             for (var oi = 0; oi < 3; oi++) state.bullets.push({ fp: false, x: e.x, y: e.y, vx: Math.cos(e.turret + offs[oi]) * e.bs, vy: Math.sin(e.turret + offs[oi]) * e.bs, dmg: e.dmg, r: 6.5, col: '#facc15', life: 2.5 });
           } else {
             state.bullets.push({ fp: false, x: e.x, y: e.y, vx: Math.cos(e.turret) * e.bs, vy: Math.sin(e.turret) * e.bs, dmg: e.dmg, r: 4.5, col: '#fb7185', life: 2.4 });
@@ -1667,7 +1835,7 @@
             }
           }
           if (d < e.r + 36) {
-            state.coreHp -= 18 * dt; p.hitFlash = 0.08; e.hp -= 18 * dt;
+            state.coreHp -= 12 * dt; p.hitFlash = 0.08; e.hp -= 18 * dt;
             if (state.coreHp <= 0) { state.coreHp = 0; gameOver(); return; }
           }
         }
@@ -1675,8 +1843,11 @@
         if (e.hp <= 0) {
           state.kills++;
           spawnP(e.x, e.y, '#f97316', e.boss ? 34 : 16, 180, 0.5, 5);
-          var drops = e.boss ? 8 : 2, per = Math.ceil(e.rw / drops);
-          for (var di = 0; di < drops; di++) state.coins.push({ x: e.x + (Math.random() - 0.5) * 28, y: e.y + (Math.random() - 0.5) * 28, val: per, life: 16 });
+          var goldAmount = randInt(e.goldMin, e.goldMax);
+          state.coins.push({ kind: 'gold', x: e.x, y: e.y, val: goldAmount, life: 16 });
+          if (e.usdDrop > 0) {
+            state.coins.push({ kind: 'usd', x: e.x + 16, y: e.y - 10, val: e.usdDrop, life: 20 });
+          }
           Sound.explode(e.boss); state.cam.shake = e.boss ? 12 : 5;
           state.enemies.splice(ei, 1); syncHUD();
         }
@@ -1733,9 +1904,18 @@
       for (var ci = state.coins.length - 1; ci >= 0; ci--) {
         var cn = state.coins[ci]; cn.life -= dt;
         var cdx = p.x - cn.x, cdy = p.y - cn.y, cd = Math.hypot(cdx, cdy);
-        if (cd < 190 && cd > 1) { cn.x += (cdx / cd) * 300 * dt; cn.y += (cdy / cd) * 300 * dt; }
-        if (cd < 48) { state.money += cn.val; addTxt(cn.x, cn.y - 10, '+' + cn.val + '💰', '#ffd44d'); Sound.coin(); state.coins.splice(ci, 1); syncHUD(); }
-        else if (cn.life <= 0) state.coins.splice(ci, 1);
+        if (cd < 210 && cd > 1) { cn.x += (cdx / cd) * 320 * dt; cn.y += (cdy / cd) * 320 * dt; }
+        if (cd < 48) {
+          if (cn.kind === 'usd') {
+            state.usd += cn.val;
+            storeSet('tf2d_v12_usd', state.usd);
+            addTxt(cn.x, cn.y - 10, '+' + cn.val + '💵', '#4ade80');
+          } else {
+            state.money += cn.val;
+            addTxt(cn.x, cn.y - 10, '+' + cn.val + '💰', '#ffd44d');
+          }
+          Sound.coin(); state.coins.splice(ci, 1); syncHUD();
+        } else if (cn.life <= 0) state.coins.splice(ci, 1);
       }
 
       for (var i1 = state.particles.length - 1; i1 >= 0; i1--) { var pt = state.particles[i1]; pt.x += pt.vx * dt; pt.y += pt.vy * dt; pt.vx *= 0.92; pt.vy *= 0.92; pt.life -= dt; if (pt.life <= 0) state.particles.splice(i1, 1); }
@@ -1749,17 +1929,34 @@
         state.waveClearLock = true;
         resetTouch();
         dom.mobileControls.classList.remove('show');
-        var bonus = 40 + state.wave * 20;
-        state.money += bonus;
+
+        var bonusUsd = randInt(1, 3);
+        state.usd += bonusUsd;
+        storeSet('tf2d_v12_usd', state.usd);
         repairAll();
-        if (state.wave > state.bestWave) { state.bestWave = state.wave; storeSet('tf2d_best', state.bestWave); }
-        dom.waveTitle.textContent = '🎉 Hoàn thành đợt ' + state.wave + '!';
-        dom.waveBonus.textContent = '+' + bonus + '💰';
-        dom.waveMoney.textContent = state.money + '💰';
-        state.wave++;
-        syncHUD();
+
+        if (state.wave > state.bestWave) {
+          state.bestWave = state.wave;
+          storeSet('tf2d_v12_best', state.bestWave);
+        }
+
         Sound.win();
-        dom.modalWave.classList.add('show');
+        if (state.wave >= MAX_WAVES) {
+          dom.winBonusUsd.textContent = '+' + bonusUsd + '💵';
+          dom.winKills.textContent = state.kills;
+          dom.winCurrency.textContent = state.money + '💰 | ' + state.usd + '💵';
+          state.wave = 1;
+          syncHUD();
+          dom.modalWin.classList.add('show');
+        } else {
+          dom.waveTitle.textContent = '🎉 Hoàn thành sóng ' + state.wave + '/6!';
+          dom.waveBonusUsd.textContent = '+' + bonusUsd + '💵';
+          dom.waveMoney.textContent = state.money + '💰';
+          dom.waveUsd.textContent = state.usd + '💵';
+          state.wave++;
+          syncHUD();
+          dom.modalWave.classList.add('show');
+        }
       }
     }
 
@@ -1768,10 +1965,10 @@
       state.mouse.down = false;
       resetTouch();
       dom.mobileControls.classList.remove('show');
-      if (state.wave > state.bestWave) { state.bestWave = state.wave; storeSet('tf2d_best', state.bestWave); }
+      if (state.wave > state.bestWave) { state.bestWave = state.wave; storeSet('tf2d_v12_best', state.bestWave); }
       Sound.explode(true);
-      dom.goWave.textContent = state.wave;
-      dom.goBest.textContent = state.bestWave;
+      dom.goWave.textContent = state.wave + '/' + MAX_WAVES;
+      dom.goBest.textContent = state.bestWave + '/' + MAX_WAVES;
       dom.goKills.textContent = state.kills;
       dom.modalGo.classList.add('show');
       syncHUD();
@@ -1799,8 +1996,16 @@
         ctx.fillRect(-10, -34, 16, 8); ctx.fillRect(-10, 26, 16, 8); ctx.restore();
       }
       for (var ci = 0; ci < state.coins.length; ci++) {
-        var cn = state.coins[ci]; ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#713f12'; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.arc(cn.x, cn.y, 7, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        var cn = state.coins[ci];
+        if (cn.kind === 'usd') {
+          ctx.fillStyle = '#22c55e'; ctx.strokeStyle = '#14532d'; ctx.lineWidth = 2;
+          drawRoundedRect(ctx, cn.x - 10, cn.y - 6, 20, 12, 3); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#ffffff'; ctx.font = 'bold 9px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText('$', cn.x, cn.y + 0.5);
+        } else {
+          ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#713f12'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(cn.x, cn.y, 7, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        }
       }
       for (var si = 0; si < state.shells.length; si++) {
         var sh = state.shells[si]; ctx.save(); ctx.translate(sh.x, sh.y); ctx.rotate(sh.a);
@@ -1863,7 +2068,7 @@
       ctx.globalAlpha = 1; ctx.restore();
     }
 
-    /* ===== TOUCH CONTROLS (D-PAD 8-WAY + JOYSTICK 360° + FIRE) ===== */
+    /* ===== TOUCH CONTROLS ===== */
     function dpadHit(cx, cy) {
       var r = dom.dpadZone.getBoundingClientRect();
       var dx = cx - (r.left + r.width / 2), dy = cy - (r.top + r.height / 2);
@@ -1962,6 +2167,7 @@
 
     dom.btnPlay.addEventListener('click', function () { Sound.unlock(); if (state.mode === 'combat') goLobby(true); else startCombat(); });
     dom.btnLaunch.addEventListener('click', function () { Sound.unlock(); startCombat(); });
+    dom.btnChest.addEventListener('click', openBasicChest);
     dom.btnTheme.addEventListener('click', function () { Sound.unlock(); state.theme = state.theme === 'military' ? 'blueprint' : 'military'; storeSet('tf2d_theme', state.theme); applyTheme(); });
     dom.btnSound.addEventListener('click', function () { Sound.enabled = !Sound.enabled; dom.btnSound.textContent = Sound.enabled ? '🔊' : '🔇'; if (Sound.enabled) Sound.unlock(); });
     dom.btnTouchToggle.addEventListener('click', function () { Sound.unlock(); state.showTouch = !state.showTouch; storeSet('tf2d_touch', state.showTouch ? '1' : '0'); if (!state.showTouch) resetTouch(); syncTouchUI(); syncHUD(); });
@@ -1975,6 +2181,8 @@
     dom.btnBackLobby.addEventListener('click', function () { Sound.unlock(); goLobby(true); });
     dom.btnWaveNext.addEventListener('click', function () { Sound.unlock(); startCombat(); });
     dom.btnWaveLobby.addEventListener('click', function () { Sound.unlock(); goLobby(true); });
+    dom.btnWinLobby.addEventListener('click', function () { Sound.unlock(); goLobby(true); });
+    dom.btnWinRestart.addEventListener('click', function () { Sound.unlock(); restartAll(); });
     dom.btnGoLobby.addEventListener('click', function () { Sound.unlock(); goLobby(true); });
     dom.btnGoRestart.addEventListener('click', function () { Sound.unlock(); restartAll(); });
 
